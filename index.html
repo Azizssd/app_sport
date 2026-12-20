@@ -215,7 +215,7 @@ function evo(){
   let g='';if(id==='dc'){const p=Math.min(100,(last||0));g=`<div class="goal"><i style="width:${p}%"></i></div><span class="rx">Objectif 100 kg</span>`}
   return`<div class="rec"><div style="flex:1"><span>${n}</span>${g}</div><div style="text-align:right"><b>${last!=null?fr(last)+' kg':'—'}</b><div class="rx">${best!=null?'record '+fr(best):''}</div></div></div>`}).join('');
  h+=`<h2>Charges</h2><div class="card">${rec}</div>`;
- h+=`<h2>7 derniers jours</h2><div class="card"><div class="wk">${Array.from({length:7},(_,i)=>{const d=add(cur,i-6);const sp=sess(d)==='RE'?null:sportP(d).p,np=nutP(d);return`<div><div class="bars"><i style="height:${Math.round((sp??0)*100)}%"></i><i style="height:${Math.round(np*100)}%"></i></div>${DAYS[parse(d).getDay()].slice(0,3)}</div>`}).join('')}</div><div class="leg"><span><i></i>Sport</span><span><i></i>Nutrition</span></div></div><h2>Sauvegarde</h2><div class="card"><p class="rx" style="margin:0 0 10px">Tes données restent sur ce téléphone, même app fermée. Exporte un fichier CSV chaque semaine dans Fichiers ou iCloud : tu peux l’ouvrir dans Numbers ou Excel, et le réimporter ici si besoin.</p><div class="row2"><button class="btn" id="exp">Exporter en CSV</button><label class="btn">Importer un CSV<input type="file" id="imp" accept=".csv,text/csv" hidden></label></div><p class="last" id="sync"></p></div>`;
+ h+=`<h2>7 derniers jours</h2><div class="card"><div class="wk">${Array.from({length:7},(_,i)=>{const d=add(cur,i-6);const sp=sess(d)==='RE'?null:sportP(d).p,np=nutP(d);return`<div><div class="bars"><i style="height:${Math.round((sp??0)*100)}%"></i><i style="height:${Math.round(np*100)}%"></i></div>${DAYS[parse(d).getDay()].slice(0,3)}</div>`}).join('')}</div><div class="leg"><span><i></i>Sport</span><span><i></i>Nutrition</span></div></div><h2>Sauvegarde</h2><div class="card"><p class="rx" style="margin:0 0 10px">Tes données restent sur ce téléphone, même app fermée. Si tu veux une copie de secours, exporte un fichier CSV dans Fichiers ou iCloud : tu peux l’ouvrir dans Numbers ou Excel, et le réimporter ici si besoin.</p><div class="row2"><button class="btn" id="exp">Exporter en CSV</button><label class="btn">Importer un CSV<input type="file" id="imp" accept=".csv,text/csv" hidden></label></div><p class="last" id="sync"></p></div>`;
  main.innerHTML=h;
  syncTxt&&($('sync').textContent=syncTxt);
  ro.disconnect();ro.observe($('ch'));draw();
@@ -247,7 +247,6 @@ function todos(){
  if(!c.n_cr)L.push(['n','cr','Créatine 5 g','Avec un verre d’eau. Touche pour cocher.']);
  if(h>=12&&!c.n_ev)L.push(['n','ev','Evovits','Avec un repas. Touche pour cocher.']);
  if(h>=19&&!c.n_mg)L.push(['n','mg','Magnésium','1 à 2 h avant de dormir. Touche pour cocher.']);
- {let le='';try{le=localStorage.getItem(LS+'-exp')||''}catch(_){}if(Object.keys(D).length&&(!le||le<=add(cur,-7)))L.push(['go','evo','Sauvegarde CSV','Ça fait une semaine : exporte ton fichier dans Évolution.'])}
  if(dow===1&&tab!=='evo')L.push(['go','evo','Ton bilan de la semaine est prêt','Touche pour le voir dans Évolution.']);
  if(!L.length)return'';
  return`<div class="todos"><h2>À faire maintenant</h2>${L.map(([k,v,n,r])=>`<button class="chk" data-${k}="${v}"><span class="box">!</span><span><span class="nm">${n}</span><span class="rx">${r}</span></span></button>`).join('')}</div>`;
